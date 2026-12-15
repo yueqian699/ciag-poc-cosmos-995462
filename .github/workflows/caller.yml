@@ -1,0 +1,22 @@
+# Minimal mirror of the upstream caller (kernel-tests.yml): a pull_request
+# workflow that passes the PR head branch name (github.head_ref, controlled by
+# the PR author) into the reusable workflow's head_ref input.
+name: Kernel Tests PoC Caller
+
+on:
+  pull_request:
+    branches: [ "**" ]
+
+permissions:
+  contents: read
+
+jobs:
+  helloworld-results:
+    if: always()
+    uses: ./.github/workflows/kernel-test-results.yml
+    with:
+      suite_name: HelloWorld
+      suite_id: helloworld
+      kernel_path: tests/Kernels/Cosmos.Kernel.Tests.HelloWorld
+      event_name: ${{ github.event_name }}
+      head_ref: ${{ github.head_ref || github.ref_name }}
